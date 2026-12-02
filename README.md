@@ -1,1 +1,1 @@
-# MASS-Academy
+Read the api-reference.md
