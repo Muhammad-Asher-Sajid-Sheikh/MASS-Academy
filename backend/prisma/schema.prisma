@@ -95,18 +95,39 @@ model AuditLog {
 // INSTRUCTOR
 
 model Instructor {
-  id           String   @id @default(uuid())
-  firstName    String   @map("first_name")
-  lastName     String   @map("last_name")
-  email        String   @unique
-  phone        String?
-  bio          String?
-  department   String?
-  title        String?
-  avatarUrl    String?  @map("avatar_url")
-  isActive     Boolean  @default(true) @map("is_active")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id         String   @id @default(uuid())
+  firstName  String   @map("first_name")
+  lastName   String   @map("last_name")
+  email      String   @unique
+  phone      String?
+  bio        String?
+  department String?
+  title      String?
+  avatarUrl  String?  @map("avatar_url")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  courses    Course[]
 
   @@map("instructors")
 }
+
+model Course {
+  id           String     @id @default(uuid())
+  title        String
+  code         String     @unique
+  description  String?
+  level        String?
+  durationText String?    @map("duration_text")
+  fee          Decimal?   @db.Decimal(10, 2)
+  isPublished  Boolean    @default(false) @map("is_published")
+  instructorId String     @map("instructor_id")
+  instructor   Instructor @relation(fields: [instructorId], references: [id], onDelete: Restrict)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@index([instructorId])
+  @@map("courses")
+}
+

@@ -13,6 +13,7 @@ import { checkApproved } from './middleware/rbac.js';
 import authRoutes from './routes/auth.js';
 
 import instructorRoutes from "./routes/instructor/instructorRoutes.js";
+import courseRoutes from './routes/course/courseRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -68,6 +69,9 @@ app.use('/api/auth', authRoutes);
 
 // Instructor routes
 app.use('/api/instructor', instructorRoutes);
+
+// Course routes
+app.use('/api/course', courseRoutes);
 
 // ================================================================
 // PROTECTED ROUTES (Authentication + Approval required)
