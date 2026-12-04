@@ -114,20 +114,45 @@ model Instructor {
 }
 
 model Course {
-  id           String     @id @default(uuid())
+  id           String           @id @default(uuid())
   title        String
-  code         String     @unique
+  code         String           @unique
   description  String?
   level        String?
-  durationText String?    @map("duration_text")
-  fee          Decimal?   @db.Decimal(10, 2)
-  isPublished  Boolean    @default(false) @map("is_published")
-  instructorId String     @map("instructor_id")
-  instructor   Instructor @relation(fields: [instructorId], references: [id], onDelete: Restrict)
-  createdAt    DateTime   @default(now()) @map("created_at")
-  updatedAt    DateTime   @updatedAt @map("updated_at")
+  durationText String?          @map("duration_text")
+  fee          Decimal?         @db.Decimal(10, 2)
+  isPublished  Boolean          @default(false) @map("is_published")
+  instructorId String           @map("instructor_id")
+  instructor   Instructor       @relation(fields: [instructorId], references: [id], onDelete: Restrict)
+  submissions  FormSubmission[]
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
 
   @@index([instructorId])
   @@map("courses")
 }
 
+enum FormSubmissionStatus {
+  LEAD
+  CONFIRMED_LEAD
+  OPPORTUNITY
+}
+
+model FormSubmission {
+  id        String               @id @default(uuid())
+  fullName  String               @map("full_name")
+  email     String
+  phone     String
+  formType  String               @default("COURSE_REGISTRATION") @map("form_type")
+  message   String?
+  notes     String?
+  status    FormSubmissionStatus @default(LEAD)
+  courseId  String?              @map("course_id")
+  course    Course?              @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  createdAt DateTime             @default(now()) @map("created_at")
+  updatedAt DateTime             @updatedAt @map("updated_at")
+
+  @@index([courseId])
+  @@index([status])
+  @@map("form_submissions")
+}
