@@ -15,6 +15,8 @@ import authRoutes from './routes/auth.js';
 import instructorRoutes from "./routes/instructor/instructorRoutes.js";
 import courseRoutes from './routes/course/courseRoutes.js';
 import formSubmissionRoutes from './routes/formSubmission/formRoutes.js';
+import studentRoutes from './routes/student/studentRoutes.js';
+import studentCourseRoutes from './routes/student/studentCourseRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -68,14 +70,12 @@ app.get('/health', (req, res) => {
 // Authentication routes (login, register, refresh, logout, etc.)
 app.use('/api/auth', authRoutes);
 
-// Instructor routes
-app.use('/api/instructor', instructorRoutes);
-
-// Course routes
-app.use('/api/course', courseRoutes);
 
 // Form submission routes
 app.use('/api/form-submission', formSubmissionRoutes);
+
+
+
 
 // ================================================================
 // PROTECTED ROUTES (Authentication + Approval required)
@@ -83,6 +83,19 @@ app.use('/api/form-submission', formSubmissionRoutes);
 
 // Apply authentication check to all routes below this line
 app.use(checktoken);
+
+
+// Instructor routes
+app.use('/api/instructor', instructorRoutes);
+
+// Course routes
+app.use('/api/course', courseRoutes);
+
+// Student routes
+app.use('/api/students', studentRoutes);
+
+// Student Course routes
+app.use('/api/student-courses', studentCourseRoutes);
 
 // Apply approval check to ensure only approved users can access
 app.use(checkApproved);
