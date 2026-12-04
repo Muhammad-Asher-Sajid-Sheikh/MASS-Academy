@@ -17,6 +17,7 @@ import courseRoutes from './routes/course/courseRoutes.js';
 import formSubmissionRoutes from './routes/formSubmission/formRoutes.js';
 import studentRoutes from './routes/student/studentRoutes.js';
 import studentCourseRoutes from './routes/student/studentCourseRoutes.js';
+import demoRoutes from './routes/formSubmission/demoRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -96,6 +97,8 @@ app.use('/api/students', studentRoutes);
 
 // Student Course routes
 app.use('/api/student-courses', studentCourseRoutes);
+
+app.use('/api/demos', demoRoutes);
 
 // Apply approval check to ensure only approved users can access
 app.use(checkApproved);

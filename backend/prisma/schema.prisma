@@ -121,11 +121,13 @@ model Course {
   level        String?
   durationText String?          @map("duration_text")
   fee          Decimal?         @db.Decimal(10, 2)
+  voucher      Boolean          @default(false)
   isPublished  Boolean          @default(false) @map("is_published")
   instructorId String           @map("instructor_id")
   instructor   Instructor       @relation(fields: [instructorId], references: [id], onDelete: Restrict)
   submissions  FormSubmission[]
   enrollments  StudentCourse[]
+  demos        Demo[]
   createdAt    DateTime         @default(now()) @map("created_at")
   updatedAt    DateTime         @updatedAt @map("updated_at")
 
@@ -173,6 +175,7 @@ model Student {
   formSubmissionId String?         @unique @map("form_submission_id")
   formSubmission   FormSubmission? @relation(fields: [formSubmissionId], references: [id], onDelete: SetNull)
   enrollments      StudentCourse[]
+  demos            Demo[]
   createdAt        DateTime        @default(now()) @map("created_at")
   updatedAt        DateTime        @updatedAt @map("updated_at")
 
@@ -195,4 +198,32 @@ model StudentCourse {
   @@index([studentId])
   @@index([courseId])
   @@map("student_courses")
+}
+
+enum DemoStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  SUCCESS
+}
+
+model Demo {
+  id         String     @id @default(uuid())
+  studentId  String     @map("student_id")
+  courseId   String     @map("course_id")
+  demoDate   DateTime   @map("demo_date")
+  status     DemoStatus @default(SCHEDULED)
+  notes      String?
+  createdAt  DateTime   @default(now()) @map("created_at")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+
+  student    Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course     Course     @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  @@index([studentId])
+  @@index([courseId])
+  @@index([demoDate])
+  @@index([status])
+  @@map("demos")
 }

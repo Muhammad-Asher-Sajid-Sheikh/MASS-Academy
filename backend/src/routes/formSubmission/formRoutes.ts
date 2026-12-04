@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  createFormSubmission,
   getAllFormSubmissions,
   getFormSubmissionById,
   updateFormSubmission,
@@ -8,6 +9,7 @@ import {
 
 const router = Router();
 
+router.post("/", createFormSubmission);
 router.get("/", getAllFormSubmissions);
 router.get("/:id", getFormSubmissionById);
 router.patch("/:id", updateFormSubmission);
